@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif">
+  <!-- Схема рисунка на серебряном сосуде из Майкопского кургана: перерисовка по описанию, не фотография -->
+  <rect width="800" height="600" fill="#dcdbd3"/>
+  <rect x="18" y="18" width="764" height="564" rx="10" fill="#f3f2ea" stroke="#3a3a36" stroke-width="3"/>
+  <g fill="none" stroke="#3a3a36" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- горная цепь -->
+    <path d="M30 196 L92 124 L132 166 L204 72 L252 156 L302 114 L344 176 L404 134 L452 186 L522 62 L582 156 L642 114 L702 176 L770 134"/>
+    <path d="M204 72 l-14 44 M204 72 l18 40 M522 62 l-16 46 M522 62 l20 42 M92 124 l-8 30 M642 114 l10 30 M302 114 l-10 26 M404 134 l10 24" stroke-width="3"/>
+    <!-- дерево между вершинами -->
+    <path d="M368 178 V118 M368 160 l-20 -16 M368 150 l20 -16 M368 138 l-14 -13 M368 132 l14 -13" stroke-width="4"/>
+  </g>
+  <!-- две реки и озеро -->
+  <g fill="none" stroke="#2f6fb5" stroke-linecap="round">
+    <path d="M252 160 C236 236 306 286 292 366 S330 470 372 502" stroke-width="12"/>
+    <path d="M582 160 C598 244 520 292 534 372 S486 470 440 502" stroke-width="12"/>
+    <path d="M252 160 C236 236 306 286 292 366 S330 470 372 502 M582 160 C598 244 520 292 534 372 S486 470 440 502" stroke="#bcd8ee" stroke-width="5"/>
+  </g>
+  <circle cx="406" cy="522" r="46" fill="#bcd8ee" stroke="#2f6fb5" stroke-width="5"/>
+  <!-- звери -->
+  <g fill="#f3f2ea" stroke="#3a3a36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- бык -->
+    <g transform="translate(128 300)"><path d="M-40 16 v34 M-22 18 v32 M22 18 v32 M40 16 v34"/><ellipse rx="54" ry="26"/><ellipse cx="62" cy="-10" rx="20" ry="16"/><path d="M52 -24 q-4 -22 14 -26 M72 -24 q12 -16 26 -8" fill="none"/><path d="M-54 -4 q-16 6 -14 30" fill="none"/></g>
+    <!-- кабан -->
+    <g transform="translate(138 430)"><path d="M-34 14 v26 M-18 16 v24 M18 16 v24 M34 14 v26"/><ellipse rx="48" ry="24"/><path d="M40 -12 L78 0 L44 14 Z"/><path d="M62 4 l8 -10" fill="none"/><path d="M-30 -22 l6 -12 l8 12 l8 -12 l8 12 l8 -12 l8 12" fill="none"/></g>
+    <!-- лев с птицей на спине -->
+    <g transform="translate(410 304)"><path d="M-36 14 v32 M-20 16 v30 M20 16 v30 M36 14 v32"/><ellipse rx="50" ry="23"/><circle cx="56" cy="-10" r="24"/><circle cx="60" cy="-8" r="13"/><path d="M-50 -4 q-22 -4 -22 -30 m0 0 l-6 -8 m6 8 l8 -6" fill="none"/><path d="M-12 -24 q4 -20 22 -16 q-2 12 -22 16 Z"/><path d="M10 -40 l12 -4" fill="none"/></g>
+    <!-- барс -->
+    <g transform="translate(410 420)"><path d="M-34 12 v28 M-18 14 v26 M18 14 v26 M34 12 v28"/><ellipse rx="48" ry="20"/><circle cx="54" cy="-8" r="15"/><path d="M-48 -2 q-26 6 -30 -22" fill="none"/><g fill="#3a3a36" stroke="none"><circle cx="-24" cy="-4" r="4"/><circle cx="-6" cy="6" r="4"/><circle cx="12" cy="-6" r="4"/><circle cx="26" cy="6" r="4"/><circle cx="-34" cy="8" r="3"/></g></g>
+    <!-- лошадь -->
+    <g transform="translate(672 300)"><path d="M-36 16 v36 M-20 18 v34 M20 18 v34 M36 16 v36"/><ellipse rx="52" ry="22"/><path d="M34 -14 L58 -52 L78 -44 L66 -8 Z"/><path d="M40 -22 l-10 -20 M48 -34 l-10 -18" fill="none"/><path d="M-52 -4 q-20 10 -16 44" fill="none"/></g>
+    <!-- козёл -->
+    <g transform="translate(672 432)"><path d="M-30 12 v28 M-16 14 v26 M16 14 v26 M30 12 v28"/><ellipse rx="42" ry="19"/><ellipse cx="50" cy="-12" rx="15" ry="12"/><path d="M44 -22 q-20 -28 -44 -22 M52 -24 q-14 -30 -40 -34" fill="none"/><path d="M58 -2 v12" fill="none"/></g>
+  </g>
+  <g fill="#6a6a64" font-size="24">
+    <text x="40" y="60">горы</text>
+    <text x="304" y="262">река</text>
+    <text x="548" y="262" text-anchor="start">река</text>
+    <text x="406" y="530" text-anchor="middle" fill="#2f6fb5">озеро</text>
+  </g>
+</svg>
