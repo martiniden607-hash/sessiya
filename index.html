@@ -137,7 +137,8 @@ input[type=search],input[type=text],input[type=number],select{border:1px solid v
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .actions .btn{flex:1 1 200px}
 .note{background:var(--water-soft);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:16px}
-.full-link a.btn{text-decoration:none;margin-top:10px}
+.full-link a.btn{text-decoration:none}
+.full-link .row{margin-top:10px}
 .topic{margin-top:20px}
 .topic h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
 .topic h3 small{font-family:var(--font-mono);font-weight:400;letter-spacing:0;text-transform:none}
@@ -2110,15 +2111,30 @@ function ansClick(a, b) {
   if (a === 'ans-fold') { AnsPref.closed = !AnsPref.closed; ansSave(); const y = window.scrollY; render(false); window.scrollTo(0, y); return true; }
   if (a === 'ans-jump') { const el = document.getElementById('ans-t' + b.dataset.k); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
   if (a === 'nom-tickets') { stack.length = 0; state = { view: 'nom', p: { tab: 'tickets' } }; render(true); return true; }
+  if (a === 'ans-copy-full') {
+    const u = D.fullUrl, ok = () => toast('Ссылка скопирована — вставьте её в адресную строку браузера');
+    const old = () => {
+      const t = document.createElement('textarea'); t.value = u; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.appendChild(t); t.select(); let r = false; try { r = document.execCommand('copy'); } catch (e) {} t.remove();
+      if (r) ok(); else window.prompt('Скопируйте ссылку:', u);
+    };
+    try { navigator.clipboard.writeText(u).then(ok, old); } catch (e) { old(); }
+    return true;
+  }
   return false;
 }
 
 /* ---------- render ---------- */
 let timerHandle = null;
-/* 01.12.2026: the GitHub copy cannot run the tutor (it needs claude.ai), so every page there leads to the full version */
+/* 01.12.2026: the GitHub copy cannot run the tutor (it needs claude.ai), so every page there leads to the full version.
+   A tapped claude.ai link on a phone is caught by the Claude app, which shows only its own chat («там Клод выходит и всё»):
+   on Android the button sends an intent straight to Chrome; everywhere the link can be copied into the browser's address bar. */
 function fullLinkHtml() {
-  return '<div class="note full-link"><b>Здесь только ответы.</b> Урок с репетитором и билеты — в полной версии, такой же, как на компьютере. Нужен вход в Claude.' +
-    '<div><a class="btn primary" href="' + esc(D.fullUrl) + '">Открыть полную версию</a></div></div>';
+  const u = D.fullUrl, android = /Android/i.test(navigator.userAgent || '');
+  const href = android ? 'intent://' + u.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u) + ';end' : u;
+  return '<div class="note full-link"><b>Здесь только ответы.</b> Урок с репетитором и билеты — в полной версии, такой же, как на компьютере. Она открывается в браузере, в первый раз нужно войти в Claude.' +
+    '<div class="row"><a class="btn primary" href="' + esc(href) + '">Открыть полную версию</a><button class="btn" data-act="ans-copy-full">Скопировать ссылку</button></div>' +
+    '<p class="small muted" style="margin:8px 0 0">Если вместо урока открылось приложение Claude: нажмите «Скопировать ссылку», откройте Chrome (на iPhone — Safari) и вставьте ссылку в адресную строку.</p></div>';
 }
 function render(scrollTop) {
   const main = $('#main');
